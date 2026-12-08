@@ -1,6 +1,13 @@
 #include <iostream>
-#include <queue>
 #include <vector>
-#include <iomanip>
+using namespace std;
+
+struct Edge
+{
+    int to;
+    int weight;
+};
+
+vector<vector<Edge>> AdjacencyList;
 
 

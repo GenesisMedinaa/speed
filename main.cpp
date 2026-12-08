@@ -1,7 +1,16 @@
 #include <iostream>
+using namespace std;
 
-#include "src/factorial.hpp"
+#include "src/speed.hpp"
 
 int main() {
-  std::cout << "The factorial of 5 is " << factorial(5) << std::endl;
+  AdjacencyList.push_back({});
+  AdjacencyList.push_back({{2, 1}, {3, 1}, {5, 1}});
+  AdjacencyList.push_back({{4, 1}});
+  AdjacencyList.push_back({{5, 1}});
+  AdjacencyList.push_back({{3, 1}});
+  AdjacencyList.push_back({});
+
+//set infinity to starts of everything
+  vector<int> dList(AdjacencyList.size(), 1e9);
 }
