@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <queue>
+#include <iomanip>
 using namespace std;
 
 // Defines the structure of an edge in the graph
@@ -55,5 +56,15 @@ int clearQueue(){
         }
     }
     return 0;
+}
+
+// Prints a formatted output
+void printOutput(){
+    
+    cout << setw(10) <<"Starting Node: " << setw(10) << " Ending Node: " << setw(10) << " Output: " << endl;
+
+    for (int i = 1; i < dList.size(); i++) {
+        cout << setw(10) << 1 << setw(10) << i << setw(10) << dList[i] << endl;
+    }
 }
 
