@@ -13,4 +13,6 @@ int main() {
 
 //set infinity to starts of everything
   vector<int> dList(AdjacencyList.size(), 1e9);
+  dList[1] = 0;
+  pq.push({1, 0});
 }
