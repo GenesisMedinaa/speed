@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
 #include "src/speed.hpp"
@@ -11,8 +12,14 @@ int main() {
   AdjacencyList.push_back({{3, 1}});
   AdjacencyList.push_back({});
 
-//set infinity to starts of everything
-  vector<int> dList(AdjacencyList.size(), 1e9);
-  dList[1] = 0;
   pq.push({1, 0});
+  dList.assign(AdjacencyList.size(), 1e9);
+  dList[1] = 0;
+
+  clearQueue();
+
+  for (int i = 1; i < dList.size(); i++) {
+    cout << setw(10) << "Starting Node: " << 1 << " Ending Node: " << i << "Shortest Distance: " << dList[i] << endl;
+  }
+  return 0;
 }

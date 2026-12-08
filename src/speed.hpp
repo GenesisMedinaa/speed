@@ -3,20 +3,27 @@
 #include <queue>
 using namespace std;
 
+// Defines the structure of an edge in the graph
 struct Edge
 {
     int neighbor;
     int weight;
 };
 
+// Adjacency list representation of the graph
 vector<vector<Edge>> AdjacencyList;
 
+// Distance List
+vector<int> dList;
+
+// Uses node and keeps track of distance to node
 struct distanceNode
 {
     int node;
     int distance;
 };
 
+// Does the comparison for the priority queue to sort by distance
 struct CompareDistance
 {
     bool operator()(const distanceNode &a, const distanceNode &b)
@@ -25,24 +32,26 @@ struct CompareDistance
     }
 };
 
+//PQ holding previous variables/functions defined
 priority_queue<distanceNode, vector<distanceNode>, CompareDistance> pq;
 
-int ClearQueue()
-{
-    u = current.node;
-    w  edge.weight;
-    v = edge.neighbor;
-    
-    while (!pq.empty())
-    {
+// Function to clear the priority queue and update distances
+int clearQueue(){
+    while (!pq.empty()){
         distanceNode current = pq.top();
         pq.pop();
-    }
-    for (Edge edge: AdjacencyList(current.node)){
 
-        if(dList[u] + w < dList[v]) {
-            dList[v] = dList[u] + w;
-            pq.push({v, dList[v]});
+        int u = current.node;
+    
+        for (Edge edge: AdjacencyList[u]){
+
+            int w = edge.weight;
+            int v = edge.neighbor;
+
+            if(dList[u] + w < dList[v]) {
+                dList[v] = dList[u] + w;
+                pq.push({v, dList[v]});
+            }
         }
     }
     return 0;
