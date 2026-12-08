@@ -27,8 +27,7 @@ struct distanceNode
 // Does the comparison for the priority queue to sort by distance
 struct CompareDistance
 {
-    bool operator()(const distanceNode &a, const distanceNode &b)
-    {
+    bool operator()(const distanceNode &a, const distanceNode &b){
         return a.distance > b.distance;
     }
 };
@@ -37,18 +36,22 @@ struct CompareDistance
 priority_queue<distanceNode, vector<distanceNode>, CompareDistance> pq;
 
 // Function to clear the priority queue and update distances
-int clearQueue(){
+// Dijkstra's algorithm implementation
+int clearQueueforGraphs(int start = 1){
+
+    dList.assign(AdjacencyList.size(), 1e9);
+    dList[start] = 0;
+    pq.push({start, 0});
+
     while (!pq.empty()){
         distanceNode current = pq.top();
         pq.pop();
 
         int u = current.node;
-    
         for (Edge edge: AdjacencyList[u]){
 
             int w = edge.weight;
             int v = edge.neighbor;
-
             if(dList[u] + w < dList[v]) {
                 dList[v] = dList[u] + w;
                 pq.push({v, dList[v]});
@@ -60,11 +63,12 @@ int clearQueue(){
 
 // Prints a formatted output
 void printOutput(){
-    
+
     cout << setw(10) <<"Starting Node: " << setw(10) << " Ending Node: " << setw(10) << " Output: " << endl;
 
     for (int i = 1; i < dList.size(); i++) {
         cout << setw(10) << 1 << setw(10) << i << setw(10) << dList[i] << endl;
     }
+    AdjacencyList.clear();
 }
 
