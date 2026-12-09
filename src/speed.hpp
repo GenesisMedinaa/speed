@@ -66,8 +66,19 @@ void printOutput(){
 
     cout << setw(10) <<"Starting Node: " << setw(10) << " Ending Node: " << setw(10) << " Output: " << endl;
 
-    for (int i = 1; i < dList.size(); i++) {
-        cout << setw(10) << 1 << setw(10) << i << setw(10) << dList[i] << endl;
+    // Goes through all pushes in adjacency list
+    // Uses dijkstra's to  recalcutale from that node
+    for (int j = 1; j < AdjacencyList.size(); j++){
+        clearQueueforGraphs(j);
+
+        // If distance is inf return -1 output
+        for (int i = 1; i < dList.size(); i++) {
+            if (dList[i] == 1e9){
+                cout << setw(10) << j << setw(10) << i << setw(10) << -1 << endl;
+            }else{
+                cout << setw(10) << j << setw(10) << i << setw(10) << dList[i] << endl;
+            }
+        }
     }
     AdjacencyList.clear();
 }
